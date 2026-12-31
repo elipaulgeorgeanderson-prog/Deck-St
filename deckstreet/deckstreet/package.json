@@ -1,9 +1,0 @@
-{
-  "name": "deckstreet",
-  "version": "1.0.0",
-  "description": "A multiplayer card-market trading game for friends.",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
-  "license": "MIT"
-}
