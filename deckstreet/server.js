@@ -174,7 +174,7 @@ async function api(req, res, url) {
   if (p === '/api/admin') {
     if (body.id !== t.hostId) return json(res, 403, { ok: false, msg: 'Only the host can do that.' });
     const now = clock(), op = body.op;
-    if (op === 'config') E.configure(g, { durMs: body.durMs, nCo: body.nCo, peekCost: body.peekCost });
+    if (op === 'config') E.configure(g, { durMs: body.durMs, nCo: body.nCo, peekCost: body.peekCost, divCount: body.divCount, options: body.options, american: body.american, maxBorrow: body.maxBorrow, deals: body.deals, lending: body.lending, bonds: body.bonds, bondStart: body.bondStart });
     else if (op === 'addBot') { if (g.status === 'lobby') E.addBot(g); }
     else if (op === 'removeBot') { if (g.status === 'lobby') { const b = g.order.filter((id) => g.players[id].bot); if (b.length) E.removePlayer(g, b[b.length - 1]); } }
     else if (op === 'start') E.start(g, now);
